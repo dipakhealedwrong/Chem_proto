@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Blue Dye Formation: A Chemical Prototype Experiment</title>
+    <style>
+        /* Enhanced CSS for a more attractive design */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #a8e6ff, #ffffff);
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        header {
+            background: linear-gradient(to right, #00008b, #1e90ff);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        nav {
+            background-color: #1e90ff;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: #00008b;
+            transform: scale(1.05);
+        }
+        
+        section {
+            padding: 20px;
+            display: none;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        #home, #experiment, #about, #contact {
+            margin: 20px auto;
+        }
+        
+        /* Virtual Lab Styles */
+        #virtual-lab {
+            border: 2px solid #1e90ff;
+            padding: 20px;
+            background: linear-gradient(to bottom right, #ffffff, #e6f7ff);
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #beaker {
+            width: 200px;
+            height: 200px;
+            background-color: transparent;
+            border: 2px solid #333;
+            margin: 20px auto;
+            position: relative;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            transition: background-color 0.5s ease, height 0.5s ease;
+            font-size: 16px; /* For visible text inside */
+            color: white; /* Text color for visibility */
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Center content */
+        }
+        
+        #beaker::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background-color: transparent;
+            transition: height 0.5s ease, background-color 0.5s ease;
+        }
+        
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #1e90ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            background-color: #00008b;
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        #progress {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        #progress-bar {
+            width: 0%;
+            height: 20px;
+            background-color: #1e90ff;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        #step-instructions {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #f0f8ff;
+            border: 1px solid #1e90ff;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        
+        /* Quiz Styles */
+        #quiz-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+        
+        @media (max-width: 600px) {
+            #beaker {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Virtual Blue Dye Formation</h1>
+        <p>A safe, interactive simulation for Chemical Prototype Subject</p>
+    </header>
+    
+    <nav>
+        <a href="#" onclick="showSection('home')">Home</a>
+        <a href="#" onclick="showSection('experiment')">Experiment</a>
+        <a href="#" onclick="showSection('about')">About</a>
+        <a href="#" onclick="showSection('contact')">Contact</a>
+    </nav>
+    
+    <section id="home">
+        <h2>Welcome to the Virtual Blue Dye Experiment</h2>
+        <p>Explore and interact with the formation of blue dye.</p>
+        <p><strong>Steps Overview:</strong></p>
+        <ol>
+            <li>Add ingredients.</li>
+            <li>Initiate the reaction.</li>
+            <li>Form the mixture.</li>
+            <li>Blue dye is made.</li>
+        </ol>
+        <p><a href="#" onclick="showSection('experiment')">Start the Experiment</a></p>
+        <p><em>Disclaimer: This is a virtual simulation.</em></p>
+    </section>
+    
+    <section id="experiment">
+        <h2>Perform the Experiment</h2>
+        <p>Simulate the blue dye formation with visible steps.</p>
+        <div id="virtual-lab">
+            <h3>Virtual Lab Setup</h3>
+            <div id="beaker"></div> <!-- Enhanced beaker with visuals -->
+            <p id="status">Status: Ready to begin.</p>
+            <div id="progress">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="step-instructions">Instructions: Click 'Add Ingredients' to start.</div> <!-- New step instructions area -->
+            <button onclick="addIngredients()" id="btnStep1">Add Ingredients</button>
+            <button onclick="startReaction()" id="btnStep2" disabled>Start Reaction</button>
+            <button onclick="stirMixture()" id="btnStep3" disabled>Stir Mixture</button>
+            <button onclick="completeExperiment()" id="btnStep4" disabled>View Result</button>
+            <button onclick="resetExperiment()" id="btnReset">Reset Experiment</button>
+        </div>
+        <p><strong>Safety Note:</strong> Always wear protective gear in a real lab.</p>
+    </section>
+    
+    <section id="about">
+        <h2>About This Website</h2>
+        <p>This website simulates blue dye formation.</p>
+        <p>Background: Copper sulfate turns blue when hydrated.</p>
+        <h3>Creators</h3>
+        <p>This website was created by Dipak Patil and Yash Gaurkar.</p>
+    </section>
+    
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Send feedback: <a href="mailto:example@email.com">example@email.com</a></p>
+    </section>
+    
+    <div id="quiz-modal">
+        <h3>Quick Quiz: What causes the blue color?</h3>
+        <button onclick="checkAnswer('A')">A) Hydration of copper ions</button>
+        <button onclick="checkAnswer('B')">B) Heat from mixing</button>
+        <p id="quiz-result"></p>
+        <button onclick="closeQuiz()">Close</button>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+        }
+        
+        window.onload = function() {
+            showSection('home');
+        };
+        
+        let currentStep = 0;
+        
+        function addIngredients() {
+            if (currentStep !== 0) return;
+            document.getElementById('beaker').innerHTML = '💧 + 🧪 CuSO4'; // Visible visuals
+            document.getElementById('beaker').style.backgroundColor = 'lightblue';
+            document.getElementById('beaker').style.height = '210px';
+            document.getElementById('status').innerText = "Status: Ingredients added!";
+            document.getElementById('step-instructions').innerText = "Step 1: Added 5g CuSO4 and 20ml water. Next, click 'Start Reaction'.";
+            updateProgress(25);
+            currentStep = 1;
+            document.getElementById('btnStep2').disabled = false;
+        }
+        
+        function startReaction() {
+            if (currentStep !== 1) return;
+            document.getElementById('beaker').innerHTML = '🧪 Reacting...';
+            document.getElementById('beaker').style.backgroundColor = 'mediumblue';
+            document.getElementById('status').innerText = "Status: Reaction in progress!";
+            document.getElementById('step-instructions').innerText = "Step 2: Reaction started (CuSO4 + H2O). Next, click 'Stir Mixture'.";
+            updateProgress(50);
+            currentStep = 2;
+            document.getElementById('btnStep3').disabled = false;
+        }
+        
+        function stirMixture() {
+            if (currentStep !== 2) return;
+            document.getElementById('beaker').innerHTML = '🌀 Stirring...';
+            document.getElementById('status').innerText = "Status: Mixture formed!";
+            document.getElementById('step-instructions').innerText = "Step 3: Mixture is stirring. Next, click 'View Result'.";
+            updateProgress(75);
+            currentStep = 3;
+            document.getElementById('btnStep4').disabled = false;
+        }
+        
+        function completeExperiment() {
+            if (currentStep !== 3) return;
+            document.getElementById('beaker').innerHTML = '🧪 Blue Dye Formed!';
+            document.getElementById('beaker').style.backgroundColor = 'darkblue';
+            document.getElementById('status').innerText = "Status: Blue dye is made!";
+            document.getElementById('step-instructions').innerText = "Step 4: Blue dye completed. Take the quiz now!";
+            updateProgress(100);
+            showQuiz();
+        }
+        
+        function resetExperiment() {
+            currentStep = 0;
+            document.getElementById('beaker').innerHTML = '';
+            document.getElementById('beaker').style.backgroundColor = 'transparent';
+            document.getElementById('beaker').style.height = '200px';
+            document.getElementById('status').innerText = "Status: Ready to begin.";
+            document.getElementById('step-instructions').innerText = "Instructions: Click 'Add Ingredients' to start.";
+            updateProgress(0);
+            document.getElementById('btnStep2').disabled = true;
+            document.getElementById('btnStep3').disabled = true;
+            document.getElementById('btnStep4').disabled = true;
+        }
+        
+        function updateProgress(percentage) {
+            document.getElementById('progress-bar').style.width = percentage + '%';
+        }
+        
+        function showQuiz() {
+            document.getElementById('quiz-modal').style.display = 'block';
+        }
+        
+        function checkAnswer(answer) {
+            if (answer === 'A') {
+                document.getElementById('quiz-result').innerText = "Correct! Great job.";
+            } else {
+                document.getElementById('quiz-result').innerText = "Incorrect. Keep learning!";
+            }
+        }
+        
+        function closeQuiz() {
+            document.getElementById('quiz-modal').style.display = 'none';
+            document.getElementById('quiz-result').innerText = '';
+        }
+    </script>
+</body>
+</html>
